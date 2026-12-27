@@ -1,0 +1,10 @@
+{
+  "orderedQty": 1000,
+  "claimedQty": 0,
+  "claimedAt": "2026-03-02T15:04:00Z",
+  "windowStart": "2026-03-01T00:00:00Z",
+  "windowEnd": "2026-03-07T00:00:00Z",
+  "evidenceHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "score": 80,
+  "minScore": 70
+}
