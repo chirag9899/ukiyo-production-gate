@@ -6,7 +6,7 @@ const base = require('./cases/case-1.json');
 function check(name, input, reason) {
   test(name, () => {
     const result = spawnSync(process.execPath, ['gate.js'], {
-      cwd: __dirname, input: JSON.stringify(input), encoding: 'utf8'
+      cwd: __dirname, input: typeof input === 'string' ? input : JSON.stringify(input), encoding: 'utf8'
     });
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stderr, '');
@@ -35,3 +35,19 @@ for (const [name, changes, reason] of [
 ]) {
   check(name, { ...base, ...changes }, reason);
 }
+
+const largeOrder = { ...base, orderedQty: 9007199254740992, claimedQty: 9007199254740992 };
+check('large equal quantities', largeOrder, null);
+check('one above a large order', JSON.stringify(largeOrder).replace(
+  '"claimedQty":9007199254740992', '"claimedQty":9007199254740993'
+), 'QTY');
+
+const narrow = {
+  ...base,
+  windowStart: '2026-03-01T00:00:00.0002Z',
+  windowEnd: '2026-03-01T00:00:00.0003Z'
+};
+check('just before narrow window', { ...narrow, claimedAt: '2026-03-01T00:00:00.0001Z' }, 'WINDOW');
+check('equivalent start precision', { ...narrow, claimedAt: '2026-03-01T00:00:00.00020Z' }, null);
+check('inside narrow window', { ...narrow, claimedAt: '2026-03-01T00:00:00.00025Z' }, null);
+check('exact narrow end', { ...narrow, claimedAt: narrow.windowEnd }, 'WINDOW');

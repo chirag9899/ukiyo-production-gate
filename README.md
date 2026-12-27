@@ -17,6 +17,9 @@ when both quantity and score fail. The start is included and the end is
 excluded so adjacent production windows never count the same instant twice.
 A score equal to the minimum passes.
 
-The CLI assumes valid JSON, a numeric integer order quantity, quantities
-within JavaScript's safe integer range, UTC ISO timestamps at millisecond
-precision or coarser, and scores within the stated 0–100 domain.
+The CLI assumes a JSON object, UTC ISO timestamps in the sample format
+(with optional fractional seconds), and scores within the stated 0–100
+domain. It preserves fractional seconds when comparing timestamps.
+For quantities outside JavaScript's safe integer range, use plain integer
+literals. Node.js 24 exposes the original digits to the JSON parser so the
+gate can compare these quantities exactly using BigInt.
